@@ -1,60 +1,288 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full bg-slate-950 text-slate-100 antialiased">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus - Build Faster</title>
-    <meta name="description"
-        content="The ultimate platform for modern teams to collaborate, build, and deploy in record time.">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ramzee.net — My Personal AI Playground</title>
+  <meta name="description"
+    content="Watch this space. Building, experimenting, and integrating at the edge. Personal AI playground and homelab node." />
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              400: '#4ade80',
+              500: '#22c55e',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              accent: '#38bdf8',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom glassmorphism */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px -10px rgba(56, 189, 248, 0.15);
+    }
+
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Subtle glow accents */
+    .glow-text {
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .glow-emerald {
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+    }
+  </style>
 </head>
 
-<body>
-    <nav class="navbar">
-        <div class="logo">Nexus</div>
-        <ul class="nav-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="cta-btn">Get Started</button>
-    </nav>
+<body
+  class="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1>Build Faster. Scale Smarter.</h1>
-            <p>The platform for modern teams to collaborate, build, and deploy in record time.</p>
-            <div class="hero-buttons">
-                <button class="primary-btn">Start Free Trial</button>
-                <button class="secondary-btn">View Demo</button>
-            </div>
+  <!-- Alpine Peaks Fullscreen Background -->
+  <div class="fixed inset-0 -z-30 bg-cover bg-center scale-105"
+    style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2560&q=85');">
+  </div>
+
+  <!-- Multi-layered Ambient Gradient & Vignette Overlay for Crisp Contrast -->
+  <div class="fixed inset-0 -z-20 bg-slate-950/65 backdrop-contrast-125"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/80 pointer-events-none">
+  </div>
+  <div
+    class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(14,165,233,0.15),rgba(255,255,255,0))] pointer-events-none">
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex items-center justify-between z-10">
+    <!-- Brand Tag -->
+    <div class="flex items-center space-x-3 group cursor-pointer">
+      <div
+        class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all duration-300">
+        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+          <svg class="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
         </div>
-    </header>
+      </div>
+      <div class="flex flex-col">
+        <span
+          class="font-bold tracking-wider text-base text-white group-hover:text-cyan-300 transition-colors">ramzee<span
+            class="text-cyan-400">.net</span></span>
+        <span class="text-[11px] font-mono text-slate-400 tracking-tight">NODE // CANADIAN ROCKIES</span>
+      </div>
+    </div>
 
-    <section id="features" class="features">
-        <h2>Why Choose Nexus?</h2>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="icon">🚀</div>
-                <h3>Lightning Fast</h3>
-                <p>Experience unprecedented speeds with our global edge network optimized for performance.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon">🔒</div>
-                <h3>Secure by Default</h3>
-                <p>Enterprise-grade security built into every layer of our platform to protect your data.</p>
-            </div>
-            <div class="feature-card">
-                <div class="icon">⚡</div>
-                <h3>Real-time Sync</h3>
-                <p>Collaborate with your team in real-time, no matter where you are in the world.</p>
-            </div>
+    <!-- Pulsing Status Badge -->
+    <div class="flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-mono text-slate-200">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 glow-emerald"></span>
+      </span>
+      <span class="hidden sm:inline text-slate-400 font-medium">Status:</span>
+      <span class="text-emerald-400 font-semibold tracking-wide">Active / In Development</span>
+    </div>
+  </header>
+
+  <!-- Main Hero Content -->
+  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 my-auto py-12 z-10 flex flex-col items-center text-center">
+
+    <!-- Central Glass Card -->
+    <div class="w-full glass-panel rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden">
+      <!-- Decorative Top Glow Line -->
+      <div
+        class="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent">
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white glow-text mb-4">
+        Personal <span
+          class="bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">AI
+          Playground</span>
+      </h1>
+
+      <!-- Subheading / Message -->
+      <p class="text-lg sm:text-xl md:text-2xl text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed mb-8">
+        Building, experimenting, and integrating at the edge.
+      </p>
+
+      <!-- Three Pillars of Interest / Environment badges -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-10 max-w-2xl mx-auto text-left">
+        <!-- Pillar 1: Alpine Rockies -->
+        <div class="glass-chip rounded-2xl p-4 transition-all duration-300 hover:scale-[1.02] hover:border-cyan-400/40">
+          <div class="flex items-center space-x-3 mb-1.5">
+            <span class="text-xl">🏔️</span>
+            <h2 class="text-sm font-semibold text-white">Alpine Rockies</h2>
+          </div>
+          <p class="text-xs text-slate-400 leading-snug font-sans">High peaks, backcountry ski lines & elevation.</p>
         </div>
-    </section>
 
-    <script src="script.js"></script>
+        <!-- Pillar 2: Technical Trails -->
+        <div
+          class="glass-chip rounded-2xl p-4 transition-all duration-300 hover:scale-[1.02] hover:border-emerald-400/40">
+          <div class="flex items-center space-x-3 mb-1.5">
+            <span class="text-xl">🚵</span>
+            <h2 class="text-sm font-semibold text-white">Technical MTB</h2>
+          </div>
+          <p class="text-xs text-slate-400 leading-snug font-sans">Singletrack flow, steep rock slabs & ridge rides.</p>
+        </div>
+
+        <!-- Pillar 3: Edge Homelab -->
+        <div class="glass-chip rounded-2xl p-4 transition-all duration-300 hover:scale-[1.02] hover:border-sky-400/40">
+          <div class="flex items-center space-x-3 mb-1.5">
+            <span class="text-xl">⚡</span>
+            <h2 class="text-sm font-semibold text-white">Homelab AI Nodes</h2>
+          </div>
+          <p class="text-xs text-slate-400 leading-snug font-sans">Local LLMs, autonomous agents & distributed hardware.
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Terminal / System Stats Strip -->
+      <div class="max-w-xl mx-auto">
+        <div
+          class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-left font-mono text-xs text-slate-400 flex items-center shadow-inner">
+          <div class="flex items-center space-x-2 truncate w-full">
+            <span class="text-emerald-400 shrink-0">root@ramzee-node:~$</span>
+            <span id="terminal-typewriter" class="text-slate-200 truncate">initializing autonomous agent pipelines...</span>
+            <span class="inline-block w-1.5 h-4 bg-cyan-400 animate-pulse align-middle shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Latency & Live Time Display -->
+        <div class="flex items-center justify-center space-x-3 pt-2.5 text-[11px] font-mono text-slate-500">
+          <span id="ping-indicator">LATENCY: 14ms</span>
+          <span>•</span>
+          <span id="live-clock">UTC 00:00:00</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer
+    class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400 border-t border-white/5">
+    <div class="flex items-center space-x-2">
+      <span>© <span id="current-year">2026</span> ramzee.net</span>
+      <span>•</span>
+      <span class="text-slate-500">Autonomous Edge Systems</span>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <span class="flex items-center space-x-1 text-slate-400 hover:text-cyan-300 transition-colors">
+        <span>📍 Canadian Rockies</span>
+      </span>
+      <span>•</span>
+      <span class="text-emerald-400 flex items-center space-x-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>All Nodes Operational</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Dynamic UI Script -->
+  <script>
+    // Set dynamic year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Live UTC Clock
+    function updateClock() {
+      const now = new Date();
+      const utcString = now.toUTCString().split(' ')[4] + ' UTC';
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) clockEl.textContent = utcString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Typewriter terminal messages
+    const terminalPhrases = [
+      "initializing autonomous agent pipelines...",
+      "calibrating neural edge clusters...",
+      "optimizing local inference latency (94 tok/s)...",
+      "monitoring homelab thermal telemetry: 38°C...",
+      "integrating Rocky Mountain telemetry feed...",
+      "deploying next-gen experiments at the edge..."
+    ];
+    let phraseIdx = 0;
+    const typewriterEl = document.getElementById('terminal-typewriter');
+
+    function cycleTerminalText() {
+      phraseIdx = (phraseIdx + 1) % terminalPhrases.length;
+      if (typewriterEl) {
+        typewriterEl.style.opacity = '0';
+        setTimeout(() => {
+          typewriterEl.textContent = terminalPhrases[phraseIdx];
+          typewriterEl.style.opacity = '1';
+        }, 300);
+      }
+    }
+    setInterval(cycleTerminalText, 4500);
+
+    // Random slight jitter in latency for realistic server telemetry feel
+    setInterval(() => {
+      const pingEl = document.getElementById('ping-indicator');
+      if (pingEl) {
+        const ping = Math.floor(Math.random() * 8) + 11;
+        pingEl.textContent = `LATENCY: ${ping}ms`;
+      }
+    }, 3500);
+  </script>
 </body>
 
 </html>

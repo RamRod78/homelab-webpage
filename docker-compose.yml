@@ -1,7 +1,7 @@
 services:
-  web:
+  ramzee-web:
     build: .
-    container_name: homelab-webpage
+    container_name: ramzee-holding-page
+    restart: unless-stopped
     ports:
       - "8080:80"
-    restart: unless-stopped
