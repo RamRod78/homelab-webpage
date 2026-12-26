@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100 antialiased">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ramzee.net</title>
+  <meta name="description"
+    content="Privacy Policy for ramzee.net and personal, experimental, or self-hosted applications operated under the ramzee.net domain." />
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              400: '#4ade80',
+              500: '#22c55e',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              accent: '#38bdf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom glassmorphism */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px -10px rgba(56, 189, 248, 0.15);
+    }
+
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+  </style>
+</head>
+
+<body
+  class="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Alpine Peaks Fullscreen Background -->
+  <div class="fixed inset-0 -z-30 bg-cover bg-center scale-105"
+    style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2560&q=85');">
+  </div>
+
+  <!-- Multi-layered Ambient Gradient & Vignette Overlay for Crisp Contrast -->
+  <div class="fixed inset-0 -z-20 bg-slate-950/75 backdrop-contrast-125"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/85 pointer-events-none">
+  </div>
+  <div
+    class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(14,165,233,0.15),rgba(255,255,255,0))] pointer-events-none">
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex flex-wrap items-center justify-between gap-4 z-10">
+    <!-- Brand Tag -->
+    <a href="/" class="flex items-center space-x-3 group">
+      <div
+        class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all duration-300">
+        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+          <svg class="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <span
+          class="font-bold tracking-wider text-base text-white group-hover:text-cyan-300 transition-colors">ramzee<span
+            class="text-cyan-400">.net</span></span>
+        <span class="text-[11px] font-mono text-slate-400 tracking-tight">NODE // CANADIAN ROCKIES</span>
+      </div>
+    </a>
+
+    <!-- Primary Navigation -->
+    <nav aria-label="Primary" class="flex items-center space-x-1.5 p-1 rounded-full glass-chip text-xs font-mono">
+      <a href="/" class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors">Home</a>
+      <a href="/privacy" aria-current="page"
+        class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 font-semibold">Privacy</a>
+      <a href="/terms" class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors">Terms</a>
+    </nav>
+  </header>
+
+  <!-- Main Document Content -->
+  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 my-auto py-10 sm:py-12 z-10">
+    <article class="w-full glass-panel rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden text-left">
+      <!-- Decorative Top Glow Line -->
+      <div
+        class="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent">
+      </div>
+
+      <header class="border-b border-white/10 pb-6 mb-8">
+        <p class="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">Legal Documentation</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white glow-text mb-3">
+          Privacy Policy
+        </h1>
+        <p class="text-xs sm:text-sm font-mono text-slate-400">
+          Effective Date: December 26, 2026 &nbsp;•&nbsp; Last Updated: December 26, 2026
+        </p>
+      </header>
+
+      <div class="space-y-8 text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">1. Overview &amp; Scope</h2>
+          <p>
+            This Privacy Policy describes how <strong class="text-slate-100">ramzee.net</strong> and any personal,
+            experimental, or self-hosted web applications, APIs, and integrations operated under the
+            <span class="font-mono text-cyan-300">ramzee.net</span> domain (collectively, the &ldquo;Site and Applications&rdquo;)
+            collect, use, store, and protect information. We are committed to data minimization, transparency, and
+            respecting your privacy.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">2. Information We Collect</h2>
+          <p class="mb-3">Depending on how you interact with the Site and Applications, we may process the following limited categories of information:</p>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300">
+            <li>
+              <strong class="text-slate-100">Standard Infrastructure Logs:</strong> When you visit the site, standard
+              web server and reverse-proxy logs may automatically record technical metadata such as IP address, browser
+              user-agent string, request timestamp, HTTP method, requested path, and referrer URL.
+            </li>
+            <li>
+              <strong class="text-slate-100">Authorized OAuth &amp; Third-Party Integration Data:</strong> If you
+              explicitly sign in to or connect an authorized application under <span class="font-mono text-cyan-300">ramzee.net</span>
+              with a third-party service (such as Google or GitHub), we access only the specific profile identifiers,
+              tokens, or API data required by the scopes you approve.
+            </li>
+            <li>
+              <strong class="text-slate-100">Voluntary Communications:</strong> If you contact us directly via email,
+              we collect your email address and any information you choose to include in your message.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">3. How We Use Information &amp; Google API Limited Use</h2>
+          <p class="mb-3">Information collected is used solely to:</p>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
+            <li>Operate, maintain, and deliver the Site and Applications you choose to use.</li>
+            <li>Protect infrastructure security, diagnose technical issues, and prevent abuse.</li>
+            <li>Respond to direct inquiries or support requests you initiate.</li>
+          </ul>
+          <p class="mb-4">
+            We <strong class="text-slate-100">never sell, rent, trade, or transfer</strong> your personal information to
+            third parties for advertising, marketing, or data-broker profiling.
+          </p>
+          <div class="glass-chip rounded-2xl p-4 sm:p-5 border border-cyan-400/20">
+            <h3 class="text-sm font-semibold text-cyan-300 font-mono uppercase tracking-wider mb-2">
+              Google API Services User Data Policy — Limited Use Disclosure
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              The use and transfer to any other app of information received from Google APIs by any application operated
+              under <span class="font-mono text-cyan-300">ramzee.net</span> will adhere to the
+              <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank"
+                rel="noopener noreferrer"
+                class="text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-300 transition-colors">
+                Google API Services User Data Policy</a>, including the Limited Use requirements. Data obtained through
+              Google Workspace or other Google APIs is not used to serve advertisements and is
+              <strong class="text-slate-100">not used to develop, improve, or train generalized AI or machine learning models</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">4. Cookies &amp; Local Storage</h2>
+          <p>
+            Public informational pages on <span class="font-mono text-cyan-300">ramzee.net</span> do not use advertising
+            cookies, behavioral analytics, or cross-site tracking pixels. Authenticated self-hosted applications hosted
+            under the domain may use strictly necessary session cookies or browser local storage solely to maintain
+            sign-in state, CSRF protection, or user interface preferences.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">5. Third-Party Services &amp; External Links</h2>
+          <p>
+            Static page delivery may load standard assets from third-party content delivery networks (such as fonts,
+            CSS libraries, and background imagery), which may receive standard browser request metadata under their own
+            privacy policies. This site may also contain outbound links to external platforms (such as GitHub,
+            LinkedIn, Instagram, or Facebook). We do not control the privacy practices of external sites and encourage
+            you to review their respective policies.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">6. Data Retention &amp; Security</h2>
+          <p>
+            Operational server logs are retained only for the minimal period needed for troubleshooting and security
+            auditing. OAuth tokens and authorized integration data are retained only while needed to provide the
+            requested feature or until you revoke access or request deletion. Reasonable technical safeguards are
+            applied, including encrypted transport (HTTPS/TLS), reverse-proxy protections, least-privilege access
+            controls, and containerized service isolation. However, no method of electronic transmission or storage is
+            100% secure.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">7. Your Rights &amp; Revoking Access</h2>
+          <p class="mb-3">
+            Depending on your jurisdiction, you may have the right to request access to, correction of, or deletion of
+            personal information associated with you. To submit a request, contact us using the email address below.
+          </p>
+          <p>
+            If you connected an external account via OAuth, you may revoke access at any time directly through your
+            identity provider&rsquo;s security settings (for example, under Google Account &rarr; Security &rarr;
+            Third-party apps &amp; services).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">8. Children&rsquo;s Privacy</h2>
+          <p>
+            The Site and Applications are not directed to children under the age of 13 (or the applicable age of digital
+            consent in your jurisdiction), and we do not knowingly collect personal information from children.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">9. Changes to This Policy</h2>
+          <p>
+            We may update this Privacy Policy periodically as applications and infrastructure evolve. Any changes will
+            be posted on this page with an updated &ldquo;Last Updated&rdquo; date. Continued use of the Site and
+            Applications after updates are posted constitutes acknowledgment of the revised policy.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-semibold text-white mb-2.5">10. Contact</h2>
+          <p>
+            If you have questions, concerns, or data deletion requests regarding this Privacy Policy, please contact:
+            <a href="mailto:privacy@ramzee.net"
+              class="font-mono text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-300 transition-colors">privacy@ramzee.net</a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer
+    class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400 border-t border-white/5">
+    <div class="flex items-center space-x-2">
+      <span>© <span id="current-year">2026</span> ramzee.net</span>
+      <span>•</span>
+      <span class="text-slate-500">Autonomous Edge Systems</span>
+    </div>
+
+    <nav aria-label="Legal" class="flex items-center space-x-4">
+      <a href="/privacy" class="text-cyan-300 hover:text-cyan-200 transition-colors">Privacy Policy</a>
+      <span class="text-slate-600" aria-hidden="true">•</span>
+      <a href="/terms" class="text-slate-400 hover:text-cyan-300 transition-colors">Terms of Service</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <span class="flex items-center space-x-1 text-slate-400 hover:text-cyan-300 transition-colors">
+        <span>📍 Canadian Rockies</span>
+      </span>
+      <span>•</span>
+      <span class="text-emerald-400 flex items-center space-x-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>All Nodes Operational</span>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
