@@ -108,7 +108,7 @@
   <!-- Header / Navigation Bar -->
   <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex items-center justify-between z-10">
     <!-- Brand Tag -->
-    <div class="flex items-center space-x-3 group cursor-pointer">
+    <a href="/" class="flex items-center space-x-3 group">
       <div
         class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all duration-300">
         <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
@@ -124,7 +124,7 @@
             class="text-cyan-400">.net</span></span>
         <span class="text-[11px] font-mono text-slate-400 tracking-tight">NODE // CANADIAN ROCKIES</span>
       </div>
-    </div>
+    </a>
 
     <!-- Pulsing Status Badge -->
     <div class="flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-mono text-slate-200">
@@ -222,6 +222,12 @@
       <span>•</span>
       <span class="text-slate-500">Autonomous Edge Systems</span>
     </div>
+
+    <nav aria-label="Legal" class="flex items-center space-x-4">
+      <a href="/privacy" class="text-slate-400 hover:text-cyan-300 transition-colors">Privacy Policy</a>
+      <span class="text-slate-600" aria-hidden="true">•</span>
+      <a href="/terms" class="text-slate-400 hover:text-cyan-300 transition-colors">Terms of Service</a>
+    </nav>
 
     <div class="flex items-center space-x-4">
       <span class="flex items-center space-x-1 text-slate-400 hover:text-cyan-300 transition-colors">
